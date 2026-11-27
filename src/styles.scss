@@ -1,1 +1,79 @@
 /* You can add global styles to this file, and also import other style files */
+
+@use "bootstrap/dist/css/bootstrap.min.css";
+@use "@fortawesome/fontawesome-free/css/all.min.css";
+
+:root {
+    /* Primary Colors */
+    --primary-color: #0f372b;
+    --primary-light: #174535;
+    --primary-dark: #09271e;
+
+    /* Secondary Colors */
+    --secondary-color: #efe7da;
+    --secondary-light: #f8f4ed;
+    --secondary-dark: #d8cbb7;
+
+    /* Accent */
+    --accent-color: #e8392b;
+    --accent-hover: #cf2e23;
+
+    /* Backgrounds */
+    --bg-color: #0f372b;
+    --surface-color: #efe7da;
+    --surface-soft: rgb(229, 220, 205, 0.5);
+    --surface-hover: #e5dccd;
+
+    /* Text */
+    --text-primary: #0f372b;
+    --text-secondary: #64756b;
+    --text: #efe7da;
+
+    /* Borders & Shadows */
+    --border-color: #d8cbb7;
+    --shadow-color: rgba(15, 55, 43, 0.12);
+
+    /* Status Colors */
+    --success-color: #3d8060;
+    --warning-color: #d49b43;
+    --danger-color: #e8392b;
+
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 0% 100%,
+            #315b45 0%,
+            transparent 50%),
+        radial-gradient(ellipse at 100% 0%,
+            #56745a 0%,
+            transparent 45%),
+        radial-gradient(ellipse at 65% 100%,
+            #b8a98b 0%,
+            transparent 40%),
+        linear-gradient(145deg,
+            #0f372b,
+            #173f30 60%,
+            #0f372b);
+
+    min-height: 100svh;
+
+    font-family: "Oxygen", sans-serif;
+    color: var(--text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Italiana", sans-serif;
+}
+
+.card-bg {
+    border-radius: 5px;
+    backdrop-filter: blur(10px);
+    background-color: #64756b;
+    padding: 5px 15px;
+}

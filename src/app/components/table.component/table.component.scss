@@ -1,0 +1,131 @@
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 5px 18px;
+    background: var(--secondary-light);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: all 0.35s ease;
+
+    .search-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        transition: all 0.35s ease;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 13px 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        box-shadow: none;
+        color: var(--text-primary);
+        font-size: 15px;
+        font-weight: 500;
+
+        &::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.8;
+        }
+    }
+
+    &:hover {
+        border-color: var(--primary-light);
+        box-shadow: 0 7px 22px var(--shadow-color);
+    }
+
+    &:focus-within {
+        border-color: var(--accent-color);
+        box-shadow:
+            0 0 0 4px rgba(232, 57, 43, 0.10),
+            0 8px 24px var(--shadow-color);
+
+        .search-icon {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+    }
+}
+
+
+.students-table {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--secondary-light);
+    border-radius: 5px;
+    box-shadow: 0 8px 25px var(--shadow-color);
+
+    .table {
+        min-width: 750px;
+        vertical-align: middle;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        thead {
+            
+            th {
+                background-color: var(--primary-color);
+                padding: 19px 16px;
+                color: var(--secondary-color);
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                white-space: nowrap;
+                border: none;
+
+                &:first-child {
+                    padding-left: 22px;
+                }
+            }
+        }
+
+        tbody {
+            tr {
+                transition: background 0.25s ease, transform 0.25s ease;
+
+                td {
+                    padding: 17px 16px;
+                    color: var(--text-primary);
+                    font-size: 14px;
+                    font-weight: 500;
+                    white-space: nowrap;
+                    border-bottom: 1px solid var(--border-color);
+                }
+
+                &:nth-child(even) {
+                    background: rgba(15, 55, 43, 0.035);
+                }
+
+                &:hover {
+                    background: rgba(232, 57, 43, 0.055);
+                }
+
+                &:last-child td {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+
+    .student-id {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 30px;
+        padding: 0 8px;
+        border-radius: 9px;
+        background: var(--primary-color);
+        color: var(--secondary-color);
+        font-size: 12px;
+        font-weight: 700;
+    }
+}

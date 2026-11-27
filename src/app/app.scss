@@ -1,0 +1,28 @@
+nav {
+    padding: 20px 0px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+
+        img {
+            width: 70px;
+        }
+
+        h1 {
+            color: var(--text);
+            font-size: clamp(16px, 6vw, 38px);
+            margin: 0;
+        }
+
+    }
+    .counter{
+        span{
+            font-size: 14px;
+        }
+    }
+}
