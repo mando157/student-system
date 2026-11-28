@@ -32,19 +32,28 @@
                 <th>Email</th>
                 <th>Age</th>
                 <th>Phone</th>
+                <th>Custom</th>
             </tr>
         </thead>
 
         <tbody>
             @for (student of studentService.students(); track student.email) {
                 <tr>
-                    <td><span class="student-id">01</span></td>
+                    <td><span class="student-id">{{student.id}}</span></td>
                     <td>{{student.firstName}}</td>
                     <td>{{student.lastName}}</td>
                     <td>{{student.email}}</td>
                     <td>{{student.age}}</td>
                     <td>{{student.phone}}</td>
+                    <td colspan="2">
+                        <div class="buttons d-flex gap-2">
+                            <button class="btn btn-primary text-light">Edit</button>
+                            <button class="btn btn-danger">Remove</button>
+                        </div>
+                    </td>
                 </tr>
+            }@empty {
+                <td id="tableAlert" class="table-warning text-center p-3" colspan="7">There are no data</td>
             }
         </tbody>
     </table>

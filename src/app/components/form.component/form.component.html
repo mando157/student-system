@@ -1,29 +1,87 @@
-<form action="">
+<form action="" #form="ngForm" ngForm (submit)="submitForm(form)">
     <h2>Create a new Account</h2>
 
     <div class="name-group">
         <div class="form__group field mb-2">
-            <input type="input" id="firstName" class="form__field" placeholder="First Name" required="">
+            <input type="text" id="firstName" class="form__field" name="firstName" #firstName="ngModel" ngModel
+                placeholder="First Name" required="" pattern="^[A-Za-z]+$">
+
+            @if (firstName.invalid && firstName.dirty) {
+            @if (firstName.errors?.['required']) {
+            <p class="m-0 text-danger">First name is required.</p>
+            } @else if (firstName.errors?.['pattern']) {
+            <p class="m-0 text-danger">First name is invalid</p>
+            }
+            }
+
             <label for="firstName" class="form__label">First Name</label>
         </div>
+
         <div class="form__group field mb-2">
-            <input type="input" id="lastName" class="form__field" placeholder="Last Name" required="">
+            <input type="text" id="lastName" class="form__field" name="lastName" #lastName="ngModel" ngModel
+                placeholder="Last Name" required="" pattern="^[A-Za-z]+$">
+
+            @if (lastName.invalid && lastName.dirty) {
+            @if (lastName.errors?.['required']) {
+
+            <p class="m-0 text-danger">Last name is required.</p>
+
+            } @else if (lastName.errors?.['pattern']) {
+
+            <p class="m-0 text-danger">Last name is invalid</p>
+
+            }
+            }
+
             <label for="lastName" class="form__label">Last Name</label>
         </div>
     </div>
 
     <div class="form__group field mb-2">
-        <input type="input" id="email" class="form__field" placeholder="Email" required="">
+        <input type="email" id="email" class="form__field" name="email" #email="ngModel" ngModel placeholder="Email"
+            required="" pattern="^[a-zA-Z0-9._%+-]+@(gmail|yahoo)\.(com|org)$">
+        @if (email.dirty) {
+        @if (email.errors?.['required']) {
+        <p class="m-0 text-danger">Email is required.</p>
+        }@else if(email.errors?.['pattern']){
+        <p class="m-0 text-danger">Email is invalid</p>
+        }
+        @else if (email.valid  && studentService.emailIsExist(email.value)) {
+        <p class="m-0 text-danger">Email is Already Exists</p>
+        }
+        }
         <label for="email" class="form__label">Email</label>
     </div>
 
     <div class="form__group field mb-2">
-        <input type="number" min="10" id="age" class="form__field" placeholder="Age" required="">
+        <input type="number" min="10" id="age" class="form__field" name="age" #age="ngModel" ngModel placeholder="Age"
+            pattern="^(1[0-9]|[2-9][0-9])$" required="">
+
+        @if (age.invalid && age.dirty) {
+        @if(age.errors?.['min']){
+        <p class="m-0 text-danger">Age must be grater than {{age.errors?.['min']['min']}}!</p>
+        }
+        @else if(age.errors?.['pattern']){
+        <p class="m-0 text-danger">Age is invalid</p>
+        }
+        }
         <label for="age" class="form__label">Age</label>
     </div>
 
     <div class="form__group field mb-2">
-        <input type="input" id="phone" class="form__field" placeholder="Phone" required="">
+        <input type="text" id="phone" class="form__field" name="phone" #phone="ngModel" ngModel placeholder="Phone"
+            required="" pattern="^(01[0125][0-9]{8}|0[2-5][0-9]{7,8})$">
+
+        @if (phone.dirty) {
+        @if (phone.errors?.['required']) {
+        <p class="m-0 text-danger">Phone is required.</p>
+        }@else if(phone.errors?.['pattern']){
+        <p class="m-0 text-danger">Phone is invalid</p>
+        }@else if (phone.valid && studentService.phoneIsExist(phone.value)) {
+        <p class="m-0 text-danger">Email is Already Exists</p>
+        }
+        }
+
         <label for="phone" class="form__label">Phone</label>
     </div>
 
