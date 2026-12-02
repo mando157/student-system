@@ -1,5 +1,6 @@
 import { effect, input, Service, signal } from '@angular/core';
 import { studentModel } from '../model/student.model';
+import { NgForm } from '@angular/forms';
 
 @Service()
 export class StudentService {
@@ -11,6 +12,9 @@ export class StudentService {
     public totalStudents = signal(0);
 
     public editStudentInfo = signal<studentModel | null>(null);
+
+    public formType = signal<'add' | 'edit'>('add');
+
 
     constructor() {
         let data = localStorage.getItem("studentsData");
@@ -28,6 +32,7 @@ export class StudentService {
             localStorage.setItem("studentsData", JSON.stringify(this.students()));
             this.totalStudents.set(this.students().length);
         });
+
     }
 
     addStudent(student: studentModel) {
@@ -35,19 +40,28 @@ export class StudentService {
             id++;
             return id;
         });
+        
         this.students.update((data) => [...data, { ...student, id: this.studentId() }]);
     }
 
     emailIsExist(email: string): boolean {
-        return this.students().some(student => student.email === email);
+        return this.students().some(student => student.email === email && this.editStudentInfo()?.email !== email);
     }
 
     phoneIsExist(phone: string): boolean {
-        return this.students().some(student => student.phone === phone);
+        return this.students().some(student => student.phone === phone && this.editStudentInfo()?.phone !== phone);
     }
 
     editStudent(student: studentModel) {
         this.editStudentInfo.set(student);
+
+        this.formType.set('edit');
+    }
+
+    public resetForm(form: HTMLFormElement) {
+        this.editStudentInfo.set(null);
+        this.formType.set('add');
+        form.reset();
     }
 
 }
