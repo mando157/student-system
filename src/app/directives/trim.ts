@@ -3,13 +3,16 @@ import { NgControl } from '@angular/forms';
 
 @Directive({
   selector: '[appTrim]',
+  host : {
+    'keyup' : 'onKeyup()',
+  }
 })
 export class Trim {
   private input = inject(ElementRef<HTMLInputElement>);
   private ngControl = inject(NgControl, { optional: true });
 
-  @HostListener('keyup')
-  onBlur() {
+  // @HostListener('keyup')
+  onKeyup() {
     let inputEle = this.input.nativeElement,
       inputAfterTrim = inputEle.value.trim();
 
