@@ -46,7 +46,7 @@
         }@else if(email.errors?.['pattern']){
         <p class="m-0 text-danger">Email is invalid</p>
         }
-        @else if (email.valid  && studentService.emailIsExist(email.value)) {
+        @else if (email.valid && studentService.emailIsExist(email.value)) {
         <p class="m-0 text-danger">Email is Already Exists</p>
         }
         }
@@ -58,7 +58,10 @@
             pattern="^(1[0-9]|[2-9][0-9])$" required="">
 
         @if (age.invalid && age.dirty) {
-        @if(age.errors?.['min']){
+        @if(age.errors?.['required']){
+        <p class="m-0 text-danger">Age is required!</p>
+        }
+        @else if(age.errors?.['min']){
         <p class="m-0 text-danger">Age must be grater than {{age.errors?.['min']['min']}}!</p>
         }
         @else if(age.errors?.['pattern']){

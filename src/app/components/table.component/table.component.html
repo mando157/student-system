@@ -1,7 +1,6 @@
 <div class="search mb-4">
     <div class="search-box">
         <span class="search-icon">
-            <!-- Your SVG -->
             <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24">
                 <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
                     <circle cx="10" cy="10" r="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
@@ -18,7 +17,7 @@
             </svg>
         </span>
 
-        <input type="text" class="form-control" placeholder="Search students..." aria-label="Search students" />
+        <input type="text" class="form-control" [(ngModel)]="search" placeholder="Search students..." />
     </div>
 </div>
 
@@ -37,23 +36,23 @@
         </thead>
 
         <tbody>
-            @for (student of studentService.students(); track student.email) {
-                <tr>
-                    <td><span class="student-id">{{student.id}}</span></td>
-                    <td>{{student.firstName}}</td>
-                    <td>{{student.lastName}}</td>
-                    <td>{{student.email}}</td>
-                    <td>{{student.age}}</td>
-                    <td>{{student.phone}}</td>
-                    <td colspan="2">
-                        <div class="buttons d-flex gap-2">
-                            <button class="btn btn-primary text-light">Edit</button>
-                            <button class="btn btn-danger">Remove</button>
-                        </div>
-                    </td>
-                </tr>
+            @for (student of searchStudents(); track student.id) {
+            <tr>
+                <td><span class="student-id">{{student.id}}</span></td>
+                <td>{{student.firstName}}</td>
+                <td>{{student.lastName}}</td>
+                <td>{{student.email}}</td>
+                <td>{{student.age}}</td>
+                <td>{{student.phone}}</td>
+                <td colspan="2">
+                    <div class="buttons d-flex gap-2">
+                        <button class="btn btn-primary text-light" (click)="studentService.editStudent(student)">Edit</button>
+                        <button class="btn btn-danger" (click)="removeStudent(student.id)">Remove</button>
+                    </div>
+                </td>
+            </tr>
             }@empty {
-                <td id="tableAlert" class="table-warning text-center p-3" colspan="7">There are no data</td>
+            <td id="tableAlert" class="table-warning text-center p-3" colspan="7">There are no data</td>
             }
         </tbody>
     </table>

@@ -1,4 +1,4 @@
-import { effect, Service, signal } from '@angular/core';
+import { effect, input, Service, signal } from '@angular/core';
 import { studentModel } from '../model/student.model';
 
 @Service()
@@ -7,6 +7,10 @@ export class StudentService {
     public students = signal<studentModel[]>([]);
 
     public studentId = signal<number>(0);
+
+    public totalStudents = signal(0);
+
+    public editStudentInfo = signal<studentModel | null>(null);
 
     constructor() {
         let data = localStorage.getItem("studentsData");
@@ -19,8 +23,10 @@ export class StudentService {
 
         this.studentId.set(Math.max(0, ...this.students().map((data) => data.id ?? 0)));
 
+
         effect(() => {
             localStorage.setItem("studentsData", JSON.stringify(this.students()));
+            this.totalStudents.set(this.students().length);
         });
     }
 
@@ -39,4 +45,9 @@ export class StudentService {
     phoneIsExist(phone: string): boolean {
         return this.students().some(student => student.phone === phone);
     }
+
+    editStudent(student: studentModel) {
+        this.editStudentInfo.set(student);
+    }
+
 }
